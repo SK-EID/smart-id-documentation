@@ -11,10 +11,35 @@
 </style>
 ++++
 
+[#v345]
+== Smart-ID App v34.5
+.Released: 2026-12-07
+[%collapsible%open]
+
+====
+
+Added::
+* Belgium registration: Extra handoff screen in app after scanning QR to nudge the user to complete signing in portal.
+
+Changed::
+* The Apple Watch app needs watchOS 9.0 or later (was 7.0).
+* ID-card registration over NFC: The app now catches a revoked, expired, not-yet-valid or invalid certificate in the authentication step for both certificates.
+
+Fixed::
+* "Choose another method" returns to the method list with the same country selected and its methods shown.
+* Tapping the account renewal reminder while the app is not running opens the renewal flow instead of an UNKNOWN error (iOS).
+* Push message missing and do not open app: the app sets no badge, and it stays open after a push started it on a locked phone (iOS).
+* Support side safe area insets on iPhone Duo.
+
+Security::
+* Dependencies updated.
+
+====
+
 [#v341]
 == Smart-ID App v34.1
 .Released: 2026-11-02
-[%collapsible%open]
+[%collapsible%]
 
 ====
 
