@@ -39,7 +39,7 @@ Security::
 [#v341]
 == Smart-ID App v34.1
 .Released: 2026-11-02
-[%collapsible%]
+[%collapsible]
 
 ====
 
