@@ -477,7 +477,7 @@ components:
       description: |
         RP name is a short text string, displayed to the user in the Smart-ID authentication or digital signature consent dialogue. It helps the user to verify that the request is coming from a trusted source. `relyingPartyName` will be displayed on the top of the consent screen, in bold letters.
 
-        `relyingPartyName` **must** be pre-registered with the service provider.
+        `relyingPartyName` **must** be pre-registered with the service provider. Note that the casing of the value in the request does not need to match the pre-registered value; the match is case-insensitive.
 
         The following are basic requirements for setting the correct `relyingPartyName`:
 
