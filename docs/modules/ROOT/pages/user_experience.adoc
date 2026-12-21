@@ -113,5 +113,12 @@ _Please try again from your default browser._
 .IMPORTANT
 [IMPORTANT]
 ====
-At the end of authentication on *same device flow* (web2app) new tab is opened. We suggest closing old tab on the background when authentication has been finished on Smart-ID app.
+Review 
+ifeval::["{service-name}" != ""]
+xref:rp-api:ROOT:known_limitations.adoc[known limitations]
+endif::[]
+ifeval::["{service-name}" == ""]
+https://sk-eid.github.io/smart-id-documentation/known_limitations.html[known limitations]
+endif::[]
+before implementation.
 ====
