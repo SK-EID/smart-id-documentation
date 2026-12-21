@@ -1,0 +1,94 @@
+= Known Limitations
+
+Smart-ID RP-API v3 introduces device link-based authentication flows that enable users to initiate authentication directly from a browser or mobile application.
+Certain limitations apply to these flows due to mobile operating system behavior, browser session handling, and security requirements.
+Relying Parties (RPs) should consider these limitations when designing their integrations and provide appropriate user guidance and error handling.
+
+== 1. Web2App authentication in non-default browsers
+
+When a user initiates Web2App authentication in a browser that is not configured as the device's default browser, the authentication callback may open in the default browser instead of the browser where the authentication was initiated.
+Because the default browser does not have the original browser session cookie, the RP cannot complete the required session verification. Consequently, authentication must fail.
+This behavior is particularly relevant on iOS, where Smart-ID cannot reliably return the user to the originating non-default browser.
+On Android, an experimental mechanism may allow Smart-ID to return to the originating browser. However, this behavior is not guaranteed.
+
+*Recommendations*
+
+* Instruct users to initiate Web2App authentication from their device's default browser.
+* Provide a meaningful error message when authentication cannot be completed because the original browser session cannot be verified.
+* Do not bypass or relax callback session verification to accommodate browser switching.
+* For authentication initiated from native mobile applications, consider using App2App instead of Web2App.
+
+== 2. Web2App authentication in private or incognito browsing mode
+
+Web2App authentication may fail when initiated from a private or incognito browser session.
+When the user returns from the Smart-ID application, the operating system may open the callback URL in a regular browser session rather than the original private browsing context.
+As a result, the original session cookie is unavailable, preventing the RP from completing the required callback verification.
+Standard HTTPS callback URLs cannot instruct the operating system to reopen a specific private browsing session.
+
+*Recommendations*
+
+* Advise users to avoid private or incognito browsing mode when using Web2App authentication.
+* Provide an informative error message explaining why authentication could not be completed.
+There is currently no universally applicable technical solution to this limitation. Browser-specific behavior may vary.
+
+== 3. Authentication initiated from embedded browsers (WebViews)
+
+Web2App authentication may fail when initiated from an embedded browser (WebView) within another mobile application.
+This scenario commonly occurs when a third-party application opens an RP's authentication page within its own WebView, for example, when a merchant application redirects a user to a bank for authentication.
+After the user completes authentication in Smart-ID, the operating system may open the callback URL in the device's default browser rather than returning to the originating WebView.
+Because the WebView and the system browser maintain separate session contexts, the callback cannot be associated with the original authentication session using the required browser session verification.
+Consequently, authentication cannot be completed.
+
+*Recommendations*
+
+Where possible:
+
+* Avoid initiating Web2App authentication within embedded WebViews.
+* Open authentication flows in an external browser context that supports the required session continuity.
+* For native application integrations, consider using App2App.
+
+If WebView usage cannot be avoided, an application-specific integration may be required.
+One possible approach is to use Android App Links or iOS Universal Links to return control to the originating application. 
+This only works if the application owns the domain of the callback URL. For example, if a merchant application opens a bank's authentication page in its WebView, the callback URL belongs to the bank and the merchant application cannot receive it. 
+In that case, the authentication page should be opened in an external browser instead.
+
+However, returning to the application does not automatically restore the original WebView session.
+The application must either:
+
+* Resume the original WebView while preserving its session context; or
+* Implement a secure transaction/state-correlation mechanism that does not depend on the WebView session.
+
+These approaches require support from the application and cannot be implemented solely by modifying the Smart-ID callback behavior.
+
+*Important:* Callback session verification is a mandatory security requirement and must not be bypassed to accommodate WebView integrations.
+
+== 4. Additional browser tabs
+
+On iOS, when Web2App authentication is initiated in Safari, returning from the Smart-ID application may open the RP's callback URL in a new browser tab instead of the original tab.
+This is expected behavior.
+Smart-ID cannot guarantee that the callback will return to the original browser tab because the callback URL identifies the destination website, not the specific tab where authentication was initiated.
+The original tab may therefore remain open after authentication has been completed.
+The same may occur on Android.
+Web applications cannot programmatically close browser tabs that were opened directly by the user.
+
+*Recommendations*
+
+* Design the authentication flow to accommodate callbacks opening in a new browser tab.
+* Where applicable, display an informative message in the original tab, such as:
+_"Authentication completed. You can close this tab."_
+* Avoid relying on the callback returning to the same browser tab.
+
+== 5. Integration with third-party authentication and payment flows
+
+Integrating Smart-ID device link-based authentication into existing third-party authentication or payment flows, such as 3-D Secure (3DS), may require additional integration work.
+These environments may rely on browser redirects, embedded WebViews, or session management mechanisms that are not directly compatible with Smart-ID's callback verification requirements.
+Smart-ID RP-API v3 does not provide a reduced-security or lightweight device link flow that bypasses mandatory session verification.
+
+*Recommendations*
+
+* Evaluate the complete authentication flow, including browser context transitions and session management, before implementation.
+* Ensure that the integration preserves the security requirements defined for Smart-ID device link-based authentication.
+* Consider RP-side proxy architectures or other integration approaches that maintain the required security guarantees.
+
+*NB!* Additional security controls implemented by an RP or third-party application do not replace the mandatory Smart-ID integration requirements.
+Validate the chosen architecture in the target mobile applications and browsers.
