@@ -19,7 +19,7 @@ endif::[]
 |===
 | Name | Supported API versions | Additional info
 | https://github.com/SK-EID/smart-id-java-client[Smart-ID JAVA client] | v3 |  https://github.com/SK-EID/smart-id-java-demo[Smart-ID JAVA demo application]
-| https://github.com/SK-EID/smart-id-php-client[Smart-ID PHP client] | v2 | Authentication only +
+| https://github.com/SK-EID/smart-id-php-client[Smart-ID PHP client] | v3 | Authentication only +
 https://github.com/SK-EID/smart-id-php-demo[Smart-ID PHP demo application]
 |===
 
@@ -28,7 +28,7 @@ https://github.com/SK-EID/smart-id-php-demo[Smart-ID PHP demo application]
 |===
 | Name | Supported API versions | Additional info
 | https://github.com/zippyvision/smart-id-ruby[Smart-ID Ruby client] | v2 | authentication only
-| https://github.com/bogatykh/smart-id-net-client[Smart-ID NET client] | v2 |
+| https://github.com/bogatykh/smart-id-net-client[Smart-ID NET client] | v3 |
 | https://github.com/dknight/go-smartid[Smart-ID Go Library] | v2 | 
 | https://crates.io/crates/smart-id-rust-client[Smart-ID Rust client ] | v2 | 
 | https://www.npmjs.com/package/@arendajaelu/smart-id-node-client[Smart-ID Nodejs client] | v3 | 
